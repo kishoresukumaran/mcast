@@ -1,0 +1,46 @@
+name: "kishore-multicast-lab"
+topology:
+  nodes:
+    source:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+    sw1:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+    sw2:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+    sw3:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+    sw4:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+    Reciever:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+  links:
+    - endpoints:
+        - "source:eth1"
+        - "sw4:eth1"
+    - endpoints:
+        - "sw4:eth2"
+        - "sw3:eth2"
+    - endpoints:
+        - "sw4:eth3"
+        - "sw3:eth3"
+    - endpoints:
+        - "sw3:eth4"
+        - "sw2:eth4"
+    - endpoints:
+        - "sw3:eth5"
+        - "sw2:eth5"
+    - endpoints:
+        - "sw2:eth2"
+        - "sw1:eth2"
+    - endpoints:
+        - "sw2:eth3"
+        - "sw1:eth3"
+    - endpoints:
+        - "sw1:eth1"
+        - "Reciever:eth1"
